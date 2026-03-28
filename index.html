@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>I Miss You Joudy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap');
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --blush: #e8b4b8;
+    --rose: #c97b84;
+    --deep-rose: #a25772;
+    --plum: #4a2040;
+    --midnight: #1a0a1e;
+    --cream: #fdf6f0;
+    --gold: #d4a574;
+    --gold-light: #e8c9a0;
+    --glass-bg: rgba(255, 240, 245, 0.08);
+    --glass-border: rgba(255, 200, 210, 0.15);
+    --glass-glow: rgba(200, 120, 140, 0.12);
+    --text-primary: #fef0f4;
+    --text-soft: rgba(254, 240, 244, 0.7);
+    --text-muted: rgba(254, 240, 244, 0.45);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--midnight);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Ambient Background ── */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ambient::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 80vw;
+    height: 80vw;
+    background: radial-gradient(circle, rgba(162, 87, 114, 0.25) 0%, transparent 65%);
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+
+  .ambient::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    right: -20%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(74, 32, 64, 0.4) 0%, transparent 60%);
+    animation: drift2 22s ease-in-out infinite alternate;
+  }
+
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+  }
+
+  .ambient-orb:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: 15%;
+    right: 10%;
+    background: rgba(212, 165, 116, 0.15);
+    animation: float1 20s ease-in-out infinite;
+  }
+
+  .ambient-orb:nth-child(2) {
+    width: 200px;
+    height: 200px;
+    bottom: 30%;
+    left: 5%;
+    background: rgba(200, 120, 150, 0.18);
+    animation: float2 16s ease-in-out infinite;
+  }
+
+  .ambient-orb:nth-child(3) {
+    width: 250px;
+    height: 250px;
+    top: 55%;
+    left: 40%;
+    background: rgba(162, 87, 114, 0.12);
+    animation: float3 24s ease-in-out infinite;
+  }
+
+  @keyframes drift1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(15vw, 10vh) scale(1.15); }
+  }
+
+  @keyframes drift2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-10vw, -8vh) scale(1.1); }
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(-30px, 40px); }
+    66% { transform: translate(20px, -25px); }
+  }
+
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(35px, -30px); }
+  }
+
+  @keyframes float3 {
+    0%, 100% { transform: translate(0, 0); }
+    40% { transform: translate(-20px, 30px); }
+    80% { transform: translate(25px, -15px); }
+  }
+
+  /* ── Floating Particles ── */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(232, 180, 184, 0.35);
+    animation: particleFloat linear infinite;
+  }
+
+  .particle:nth-child(1) { left: 12%; animation-duration: 28s; animation-delay: 0s; width: 2px; height: 2px; }
+  .particle:nth-child(2) { left: 28%; animation-duration: 22s; animation-delay: -4s; }
+  .particle:nth-child(3) { left: 45%; animation-duration: 30s; animation-delay: -8s; width: 4px; height: 4px; opacity: 0.25; }
+  .particle:nth-child(4) { left: 62%; animation-duration: 25s; animation-delay: -12s; }
+  .particle:nth-child(5) { left: 78%; animation-duration: 20s; animation-delay: -6s; width: 2px; height: 2px; }
+  .particle:nth-child(6) { left: 90%; animation-duration: 32s; animation-delay: -15s; }
+  .particle:nth-child(7) { left: 35%; animation-duration: 26s; animation-delay: -10s; width: 2px; height: 2px; }
+  .particle:nth-child(8) { left: 55%; animation-duration: 24s; animation-delay: -3s; }
+
+  @keyframes particleFloat {
+    0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+  }
+
+  /* ── Main Content ── */
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 20px));
+  }
+
+  /* ── Hero Section ── */
+  .hero {
+    min-height: 70vh;
+    min-height: 70dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blush);
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.2rem, 10vw, 5.5rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--blush), var(--gold-light), var(--blush));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 1.2s ease 0.7s forwards, shimmer 6s ease-in-out infinite;
+    opacity: 0;
+    margin-bottom: 32px;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    color: var(--text-soft);
+    max-width: 340px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .scroll-hint {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.6s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-arrow {
+    width: 16px;
+    height: 16px;
+    border-right: 1px solid var(--text-muted);
+    border-bottom: 1px solid var(--text-muted);
+    transform: rotate(45deg);
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.4; }
+    50% { transform: rotate(45deg) translate(4px, 4px); opacity: 0.8; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Section Title ── */
+  .section-header {
+    text-align: center;
+    padding: 20px 0 40px;
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: var(--text-primary);
+  }
+
+  /* ── Tiles Grid ── */
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 4px;
+  }
+
+  @media (min-width: 480px) {
+    .tiles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tile:last-child {
+      grid-column: 1 / -1;
+      max-width: 280px;
+      justify-self: center;
+      width: 100%;
+    }
+  }
+
+  /* ── Tile Card ── */
+  .tile {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease,
+                background 0.4s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tile.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 180, 184, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 0%, rgba(232, 180, 184, 0.06), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .tile:hover, .tile:active {
+    transform: translateY(-3px) scale(1.01);
+    border-color: rgba(232, 180, 184, 0.25);
+    box-shadow: 0 12px 40px rgba(162, 87, 114, 0.15),
+                0 0 60px rgba(200, 120, 140, 0.06);
+    background: rgba(255, 240, 245, 0.1);
+  }
+
+  .tile:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  .tile:hover::before, .tile:active::before,
+  .tile:hover::after, .tile:active::after {
+    opacity: 1;
+  }
+
+  .tile-icon {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+    display: block;
+    filter: grayscale(0.2);
+  }
+
+  .tile-number {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 10px;
+  }
+
+  .tile-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .tile-teaser {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .tile-prompt {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    margin-top: 14px;
+    transition: opacity 0.3s ease;
+  }
+
+  .tile:hover .tile-prompt {
+    opacity: 0.6;
+  }
+
+  @media (hover: none) {
+    .tile-prompt { opacity: 0.4; }
+  }
+
+  /* ── Modal Overlay ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s 0.4s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 4, 14, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(160deg, rgba(60, 30, 50, 0.9), rgba(30, 12, 28, 0.95));
+    border: 1px solid rgba(232, 180, 184, 0.15);
+    border-radius: 24px;
+    padding: 44px 32px 36px;
+    text-align: center;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(162, 87, 114, 0.08);
+    overflow: hidden;
+  }
+
+  .modal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 180, 184, 0.4), transparent);
+  }
+
+  .modal-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 30%, rgba(200, 120, 140, 0.06), transparent 50%);
+    pointer-events: none;
+  }
+
+  .modal-overlay.open .modal-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-soft);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    line-height: 1;
+  }
+
+  .modal-close:hover, .modal-close:active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .modal-icon {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .modal-gift {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .modal-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .modal-message {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+    max-width: 320px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 60px 20px 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+
+  .footer-heart {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    display: block;
+    animation: heartbeat 3s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    5% { transform: scale(1.15); }
+    10% { transform: scale(1); }
+    15% { transform: scale(1.1); }
+    20% { transform: scale(1); }
+  }
+
+  .footer-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .footer-text strong {
+    color: var(--blush);
+    font-weight: 400;
+  }
+
+  /* ── Utility ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .tiles-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 600px;
+    }
+    .tile { padding: 36px 28px; }
+    .hero { min-height: 65vh; }
+  }
+
+  ::selection {
+    background: rgba(162, 87, 114, 0.4);
+    color: var(--cream);
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient Background -->
+<div class="ambient" aria-hidden="true">
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+</div>
+
+<!-- Floating Particles -->
+<div class="particles" aria-hidden="true">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<!-- Content -->
+<main class="content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-eyebrow">A little something for you</p>
+    <h1 class="hero-title">I Miss You</h1>
+    <p class="hero-name">Joudy</p>
+    <div class="hero-line" aria-hidden="true"></div>
+    <p class="hero-subtitle">Every moment without you feels like a page missing from my favorite story. So I made this for you.</p>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Discover</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Tiles Section -->
+  <section>
+    <div class="section-header">
+      <p class="section-label">Sealed with love</p>
+      <h2 class="section-title">Seven little secrets for you</h2>
+    </div>
+
+    <div class="tiles-grid" id="tilesGrid">
+      <!-- Tiles injected by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="footer-heart" aria-hidden="true">♥</span>
+    <p class="footer-text">Made with all my heart,<br>for the one who has it — <strong>you</strong>.</p>
+  </footer>
+
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <span class="modal-icon" id="modalIcon" aria-hidden="true"></span>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <p class="modal-gift" id="modalGift"></p>
+    <div class="modal-divider" aria-hidden="true"></div>
+    <p class="modal-message" id="modalMessage"></p>
+  </div>
+</div>
+
+<script>
+  const tiles = [
+    {
+      icon: '🌿',
+      number: 'I',
+      title: 'Something Sweet from the Earth',
+      teaser: 'Nature picked its finest colors for you…',
+      modalIcon: '🍇',
+      modalTitle: 'Fruit for My Angel',
+      modalGift: 'Fresh fruit, chosen just for you',
+      modalMessage: 'Because you deserve the sweetest things life has to offer — hand-picked, just the way I\'d pick you all over again every single day.'
+    },
+    {
+      icon: '✨',
+      number: 'II',
+      title: 'A Whisper of Petals',
+      teaser: 'The kind of beauty that fills a room quietly…',
+      modalIcon: '🌸',
+      modalTitle: 'Flowers for My Darling',
+      modalGift: 'A bouquet, because you deserve them',
+      modalMessage: 'No flower could ever be as beautiful as you — but I still want you to wake up and see something that reminds you how special you are to me.'
+    },
+    {
+      icon: '🪞',
+      number: 'III',
+      title: 'Wrapped in Something Beautiful',
+      teaser: 'Because the world should see what I already see…',
+      modalIcon: '👗',
+      modalTitle: 'A Dress for You',
+      modalGift: 'Something beautiful to wear',
+      modalMessage: 'You make everything you wear look effortless — but I want to give you something that makes you smile the second you see it. You\'ll look stunning, like always.'
+    },
+    {
+      icon: '🌙',
+      number: 'IV',
+      title: 'Softness for the Night',
+      teaser: 'When the world goes quiet, comfort finds you…',
+      modalIcon: '🤍',
+      modalTitle: 'Pyjamas for My Love',
+      modalGift: 'Cosy pyjamas for sweet dreams',
+      modalMessage: 'I wish I could be there to keep you warm every night. Until then, let these wrap around you softly — and pretend it\'s me holding you close.'
+    },
+    {
+      icon: '🎬',
+      number: 'V',
+      title: 'A Story for Two',
+      teaser: 'Dim the lights. Tonight is ours…',
+      modalIcon: '🍿',
+      modalTitle: 'Movie Night — You Choose',
+      modalGift: 'A movie night, your pick',
+      modalMessage: 'A romantic movie? Maybe a silly childish cartoon? maybe you want to laugh? tell me babe'
+    },
+    {
+      icon: '🕊️',
+      number: 'VI',
+      title: 'A Touch That Says Everything',
+      teaser: 'Close your eyes. Let the tension disappear…',
+      modalIcon: '🫶',
+      modalTitle: 'A Massage, Just for You',
+      modalGift: 'A gentle massage to relax you',
+      modalMessage: ''
+    },
+    {
+      icon: '🔮',
+      number: 'VII',
+      title: 'An Evening Written in the Stars',
+      teaser: 'Some moments are meant to be shared…',
+      modalIcon: '☕',
+      modalTitle: 'Dinner? Coffee?',
+      modalGift: 'Whatever my princess wants',
+      modalMessage: 'Choose what you want, you deserve it'
+    }
+  ];
+
+  const grid = document.getElementById('tilesGrid');
+  const overlay = document.getElementById('modalOverlay');
+  const backdrop = document.getElementById('modalBackdrop');
+  const closeBtn = document.getElementById('modalClose');
+  const modalIcon = document.getElementById('modalIcon');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalGift = document.getElementById('modalGift');
+  const modalMessage = document.getElementById('modalMessage');
+
+  let scrollY = 0;
+
+  // Build tiles
+  tiles.forEach((t, i) => {
+    const el = document.createElement('button');
+    el.className = 'tile';
+    el.setAttribute('aria-label', t.title + '. Tap to reveal.');
+    el.style.transitionDelay = (i * 0.08) + 's';
+    el.innerHTML = `
+      <span class="tile-icon">${t.icon}</span>
+      <span class="tile-number">${t.number}</span>
+      <h3 class="tile-title">${t.title}</h3>
+      <p class="tile-teaser">${t.teaser}</p>
+      <span class="tile-prompt">Tap to reveal ›</span>
+    `;
+    el.addEventListener('click', () => openModal(t));
+    grid.appendChild(el);
+  });
+
+  // Intersection Observer for tile entrance
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.tile').forEach(tile => observer.observe(tile));
+
+  function openModal(data) {
+    modalIcon.textContent = data.modalIcon;
+    modalTitle.textContent = data.modalTitle;
+    modalGift.textContent = data.modalGift;
+    modalMessage.textContent = data.modalMessage;
+
+    scrollY = window.scrollY;
+    document.body.classList.add('modal-open');
+    document.body.style.top = `-${scrollY}px`;
+
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    document.body.style.top = '';
+    window.scrollTo(0, scrollY);
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+</script>
+
+</body>
+</html>
